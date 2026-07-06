@@ -1,0 +1,47 @@
+global _start
+
+section .text
+_start:
+    mov rax,0x1
+    mov rdi,0x1
+    mov rsi,input_command
+    mov  rdx,length1
+    syscall
+
+user_input:   ;these are labels used to jump with -> 'JMP [label]'
+    
+    mov rax,0x0 ;read syscall
+    mov rdi,0x0
+    mov rsi,name
+    mov rdx,100
+    syscall
+    mov rbx,rax ; read syscall returns in (rax) register, that how many bytes it read. So we used a empty/idle register (rbx) to store the length of the string user entered to use it later to print or do other work.
+
+print_hello:
+    mov rax,0x1
+    mov rdi,0x1
+    mov rsi,hello
+    mov rdx,length2
+    syscall
+
+print_name:
+    mov rax,0x1
+    mov rdi,0x1
+    mov rsi,name
+    mov rdx,rbx
+    syscall    
+
+exit_program:
+    mov rax,0x3c
+    mov rdi,0x0
+    syscall
+
+section .data
+    input_command: db 'Enter your name: '
+    length1: equ $-input_command
+
+    hello: db 'Hello, '
+    length2: equ $-hello
+
+section .bss
+    name: resb 100 ;100byte reserved for name . 100 byte is max can't do more
