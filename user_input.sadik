@@ -44,4 +44,4 @@ section .data
     length2: equ $-hello
 
 section .bss
-    name: resb 100 ;100byte reserved for name . 100 byte is max can't do more
+    name: resb 100 ; (100 * 1byte) reserved for name.
